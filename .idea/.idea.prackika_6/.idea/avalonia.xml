@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="prackika_6/Control/Authorization.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Control/AuthorizationControl.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Control/CreateAndChangeUser.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Control/MainControls.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/MainWindow.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/CreateAndChangeUser.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/MainWindow.axaml" value="prackika_6/prackika_6.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

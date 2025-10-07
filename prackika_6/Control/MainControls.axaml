@@ -1,0 +1,16 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="prackika_6.Control.MainControls">
+    <Grid RowDefinitions="Auto, *">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+			<Button Margin="5" Content="Менеджеры" Click="Button_Click_Manager"/>
+            <Button Content="Пользователи" Click="Button_Click_Users"/>
+            <Button Margin="5" Content="Продукты" Click="Button_Click_Items"/>
+            <Button Content="Корзина" Click="Button_Click_Basket"/>
+        </StackPanel>
+        <ContentControl Grid.Row="1" Margin="2" BorderBrush="Wheat" BorderThickness="1" x:Name="MainControl"/>
+    </Grid>
+</UserControl>

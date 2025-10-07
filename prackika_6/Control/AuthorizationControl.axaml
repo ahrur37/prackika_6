@@ -1,0 +1,26 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="prackika_6.Control.AuthorizationControl">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+            <TextBlock Text="Добрый день" FontSize="38" TextAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" Margin="0,15,0,5" Width="400">
+                <TextBlock Text="Логин:" FontSize="24"/>
+                <TextBox Width="315" Height="30"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal" Width="400">
+                <TextBlock Text="Пароль:" FontSize="24"/>
+                <TextBox Width="300" Height="30"/>
+            </StackPanel>
+            
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Регистрация" Margin="0,10" FontSize="20" Click="Button_Registration"/>
+                <Button Content="Вход" FontSize="20" Margin="185,0,0,0" Click="Button_Entrance"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
