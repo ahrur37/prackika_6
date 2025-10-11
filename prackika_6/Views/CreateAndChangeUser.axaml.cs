@@ -22,10 +22,7 @@ public partial class CreateAndChangeUser : Window
 
         else
         {
-            DataContext = new Login()
-            {
-                User = new User()
-            };
+            DataContext = new User();
         }
     }
 

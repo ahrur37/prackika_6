@@ -12,6 +12,4 @@ public partial class Item
     public string? Description { get; set; }
 
     public decimal? Cost { get; set; }
-
-    public byte[]? ItemPhoto { get; set; }
 }

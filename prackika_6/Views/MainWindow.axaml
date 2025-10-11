@@ -6,6 +6,6 @@
         x:Class="prackika_6.MainWindow"
         Title="prackika_6">
     <Grid>
-        <UserControl x:Name="MainControl"/>
+        <ContentControl Name="MainControl"/>
     </Grid>
 </Window>

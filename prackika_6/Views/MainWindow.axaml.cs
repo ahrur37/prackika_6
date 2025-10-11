@@ -10,7 +10,8 @@ namespace prackika_6
         public MainWindow()
         {;
             InitializeComponent();
-            MainControl.Content = new AuthorizationControl();
+            NavigationService.Initialize(MainControl);
+            NavigationService.NavigateTo<AuthorizationControl>();
         }
     }
 }

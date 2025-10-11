@@ -5,6 +5,27 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="prackika_6.MyProfile">
 	<Grid>
-		
+		<StackPanel HorizontalAlignment="Center">
+			<Image Source="C:\Users\ahrur\source\repos\prackika_6\prackika_6\image\User.png" Width="150"/>
+			<StackPanel Orientation="Horizontal" Margin="10" Grid.Row="0">
+				<StackPanel Orientation="Vertical" Width="300">
+					<TextBlock Text="ФИО:"/>
+					<TextBox Grid.Row="1" Name="FullNameText" Margin="0 0 0 10" Text="{Binding User.FullName}"/>
+					<TextBlock Text="Номер телефона:"/>
+					<TextBox Grid.Row="4" Name="PhoneNumberText" Margin="0 0 0 10" Text="{Binding User.PhoneNumber}"/>
+					<TextBlock Text="Описание:"/>
+					<TextBox Grid.Row="6" Name="DescriptionText" Height="60" Text="{Binding User.Description}"/>
+				</StackPanel>
+				<StackPanel Orientation="Vertical" Margin="30 0 0 0" Width="150">
+					<TextBlock Text="Логин:"/>
+					<TextBox Grid.Row="1" Name="LoginText" Margin="0 0 0 10" Width="300" HorizontalAlignment="Left" Text="{Binding Login1}"/>
+					<TextBlock Text="Пароль:"/>
+					<TextBox Grid.Row="4" Name="PasswordText" Margin="0 0 0 10" Width="300" HorizontalAlignment="Left" Text="{Binding Password}"/>
+					<TextBlock Text="Роль:"/>
+					<TextBlock Grid.Row="8" Name="RoleText" Margin="0 0 0 10" Width="300" HorizontalAlignment="Left" Text="{Binding User.Role.RoleName}"/>
+				</StackPanel>
+			</StackPanel>
+		<Button Name="SaveUserButton" Content="Save" Margin="10" Grid.Row="1" Click="Button_OnClick"/>
+		</StackPanel>
 	</Grid>
 </UserControl>

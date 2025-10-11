@@ -17,8 +17,6 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Item> Items { get; set; }
 
-    public virtual DbSet<Login> Logins { get; set; }
-
     public virtual DbSet<Role> Roles { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
@@ -36,26 +34,7 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.IdItem).HasColumnName("Id_Item");
             entity.Property(e => e.Cost).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Description).HasColumnType("text");
-            entity.Property(e => e.ItemPhoto).HasColumnType("image");
             entity.Property(e => e.NameItem).HasColumnType("text");
-        });
-
-        modelBuilder.Entity<Login>(entity =>
-        {
-            entity.HasKey(e => e.IdLogin);
-
-            entity.ToTable("Login");
-
-            entity.Property(e => e.IdLogin).HasColumnName("Id_Login");
-            entity.Property(e => e.Login1)
-                .HasColumnType("text")
-                .HasColumnName("Login");
-            entity.Property(e => e.Password).HasColumnType("text");
-
-            entity.HasOne(d => d.User).WithMany(p => p.Logins)
-                .HasForeignKey(d => d.UserId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Login_User");
         });
 
         modelBuilder.Entity<Role>(entity =>

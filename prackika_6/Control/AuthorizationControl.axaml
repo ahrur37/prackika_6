@@ -9,12 +9,12 @@
             <TextBlock Text="Добрый день" FontSize="38" TextAlignment="Center"/>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,5" Width="400">
                 <TextBlock Text="Логин:" FontSize="24"/>
-                <TextBox Width="315" Height="30"/>
+                <TextBox Width="315" Height="30" Name="loginText"/>
             </StackPanel>
             
             <StackPanel Orientation="Horizontal" Width="400">
                 <TextBlock Text="Пароль:" FontSize="24"/>
-                <TextBox Width="300" Height="30"/>
+                <TextBox Width="300" Height="30" Name="passwordText"/>
             </StackPanel>
             
             <StackPanel Orientation="Horizontal">

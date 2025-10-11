@@ -9,7 +9,7 @@ public partial class MainControls : UserControl
     public MainControls()
     {
         InitializeComponent();
-        //MainControl.Content = new UsersControl();
+        MainControl.Content = new MyProfile();
     }
 
     private async void Button_Click_Manager(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
