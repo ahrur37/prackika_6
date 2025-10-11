@@ -13,16 +13,13 @@ public partial class MyProfile : UserControl
     {
         InitializeComponent();
 
-        if (VariableData.authLogin != null)
+        if (VariableData.authUser != null)
         {
-            DataContext = VariableData.authLogin;
+            DataContext = VariableData.authUser;
         }
         else
         {
-            DataContext = new Login()
-            {
-                User = new User()
-            };
+            DataContext = new User();
         }
     }
 
@@ -31,14 +28,12 @@ public partial class MyProfile : UserControl
         if (string.IsNullOrEmpty(PasswordText.Text) &&
             string.IsNullOrEmpty(PhoneNumberText.Text) &&
             string.IsNullOrEmpty(LoginText.Text) &&
-            string.IsNullOrEmpty(FullNameText.Text) &&
-            string.IsNullOrEmpty(RoleText.Text) &&
-            string.IsNullOrEmpty(DescriptionText.Text))
+            string.IsNullOrEmpty(FullNameText.Text))
         {
             return;
         }
 
-        var currentLogin = DataContext as Login;
+        var currentLogin = DataContext as User;
 
         if (currentLogin == null) return;
 

@@ -35,7 +35,7 @@ public partial class AuthorizationControl : UserControl
         
         if (logPass != null)
         {
-            VariableData.authLogin = logPass;
+            VariableData.authUser = logPass;
             await MessageBoxManager.GetMessageBoxStandard("УРА", "Авторизация прошла успешно").ShowAsync();
             NavigationService.NavigateTo<MainControls>();
         }

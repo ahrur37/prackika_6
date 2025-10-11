@@ -40,27 +40,27 @@ public partial class CreateAndChangeUser : Window
             return;
         }
 
-        var currentLogin = DataContext as Login;
+        var currentLogin = DataContext as User;
 
         if (currentLogin == null) return;
 
         if (VariableData.selectedUser != null)
         {
-            if (currentLogin.User != null)
+            if (currentLogin != null)
             {
-                currentLogin.User.RoleId = selectedRole.IdRole;
+                currentLogin.IdRole = selectedRole.IdRole;
             }
 
             App.DbContext.Update(currentLogin);
         }
         else
         {
-            if (currentLogin.User == null)
+            if (currentLogin == null)
             {
-                 currentLogin.User = new User();
+                 currentLogin = new User();
             }
 
-            currentLogin.User.RoleId = selectedRole.IdRole;
+            currentLogin.IdRole = selectedRole.IdRole;
 
             App.DbContext.Users.Add(currentLogin);
         }

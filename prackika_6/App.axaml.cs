@@ -13,7 +13,7 @@ namespace prackika_6
         public override void Initialize()
         {
             AvaloniaXamlLoader.Load(this);
-            DbContext.Items.ToList();
+            DbContext.Products.ToList();
         }
 
         public override void OnFrameworkInitializationCompleted()
