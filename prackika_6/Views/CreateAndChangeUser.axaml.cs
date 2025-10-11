@@ -15,9 +15,9 @@ public partial class CreateAndChangeUser : Window
         InitializeComponent();
         ComboRoleAll.ItemsSource = App.DbContext.Roles.ToList();
 
-        if (VariableData.selectedLogin != null)
+        if (VariableData.selectedUser != null)
         {
-            DataContext = VariableData.selectedLogin;
+            DataContext = VariableData.selectedUser;
         }
 
         else
@@ -62,7 +62,7 @@ public partial class CreateAndChangeUser : Window
 
             currentLogin.User.RoleId = selectedRole.IdRole;
 
-            App.DbContext.Logins.Add(currentLogin);
+            App.DbContext.Users.Add(currentLogin);
         }
 
         App.DbContext.SaveChanges();
