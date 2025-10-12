@@ -4,5 +4,56 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="prackika_6.Control.ProductList">
-    ProductsList
+     <Grid Grid.Column="1" RowDefinitions="*, Auto">
+            <DataGrid  DoubleTapped="DataGrid_DoubleTapped" IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название товара" Binding="{Binding NameProduct}"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                    <DataGridTextColumn Header="Описание" Binding="{Binding Description}"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding IdCategoryNavigation.NameCategory}"/>
+
+                    <DataGridTemplateColumn Header="Добавить в корзину">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Click="BasketAdd_Click" Content="+"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
+                    <DataGridTemplateColumn Header="Delete" Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Click="DeleteButton_Click" Name="DeleteBtn" Content="🗑️"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+				
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="1" Orientation="Horizontal">
+                <Button Content="Добавление" Name="AddBtn"  Click="AddButton_Click" HorizontalAlignment="Left"/>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <StackPanel>
+                    <TextBlock Text="Фильтрация по категориям" Margin="10,0,0,5"/>
+                    <ComboBox Name="ComboCategory" Margin="10,0,0,5" SelectionChanged="ComboCategory_OnSelectionChanged" Grid.Row="6"  HorizontalAlignment="Right" Width="200"  >
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Name="NameCategoryText" FontWeight="Bold" Text="{Binding NameCategory}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    </StackPanel>
+                    <StackPanel>
+                    <TextBlock Text="Фильтрация по ценам" Margin="10,0,0,5"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="От" Margin="10,0,0,5"/>
+                        <TextBox Name="MinPriceText" TextChanged="MinPrice_OnTextChanged" Margin="10,0,0,5"/>
+                        <TextBlock Text="До" Margin="10,0,0,5"/>
+                        <TextBox Name="MaxPriceText" TextChanged="MaxPrice_OnTextChanged" Margin="10,0,0,5"/>
+                    </StackPanel>
+                    </StackPanel>
+                    <Button Content="Сбросить фильтры" Name="ResetBtn"  Click="ResetButton_Click" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
 </UserControl>

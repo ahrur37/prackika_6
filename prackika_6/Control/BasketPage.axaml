@@ -4,5 +4,27 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="prackika_6.Control.BasketPage">
-    BasketPage
+    <Grid Grid.Column="1" RowDefinitions="*, Auto">
+        <DataGrid  DoubleTapped="DataGrid_DoubleTapped" IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название товара" Binding="{Binding IdProductNavigation.NameProduct}"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding IdProductNavigation.Price}"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding IdProductNavigation.Description}"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding ProdCount}"/>
+                <DataGridTextColumn Header="Итоговая цена" Binding="{Binding ResultPrice}"/>
+                    
+                    
+                <DataGridTemplateColumn Header="Delete" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Click="DeleteButton_Click" Content="🗑️"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+				
+            </DataGrid.Columns>
+        </DataGrid>
+            
+        <Button Content="Заказать" Name="OrderExBtn"  Grid.Row="1" Click="Order_Click"/>
+    </Grid>
 </UserControl>

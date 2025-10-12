@@ -16,8 +16,14 @@
         <entry key="prackika_6/Control/ProductList.axaml" value="prackika_6/prackika_6.csproj" />
         <entry key="prackika_6/Control/UserList.axaml" value="prackika_6/prackika_6.csproj" />
         <entry key="prackika_6/MainWindow.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/AddAndChangeProduct.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/CheckProdInformation.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/CreateAndChangeManager.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/CreateAndChangeProduct.axaml" value="prackika_6/prackika_6.csproj" />
         <entry key="prackika_6/Views/CreateAndChangeUser.axaml" value="prackika_6/prackika_6.csproj" />
         <entry key="prackika_6/Views/MainWindow.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/OrderDetail.axaml" value="prackika_6/prackika_6.csproj" />
+        <entry key="prackika_6/Views/RegistrationWindow.axaml" value="prackika_6/prackika_6.csproj" />
       </map>
     </option>
   </component>
