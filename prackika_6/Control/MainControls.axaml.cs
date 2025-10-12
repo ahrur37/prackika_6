@@ -45,7 +45,7 @@ public partial class MainControls : UserControl
         MainControl.Content = new BasketPage();
     }
 
-    private void Myprofile_Click(object? sender, RoutedEventArgs e)
+    private void Myprofile_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         MainControl.Content = new MyProfile();
     }
@@ -55,12 +55,12 @@ public partial class MainControls : UserControl
         NavigationService.NavigateTo<AuthorizationControl>();
     }
 
-    private void Button_Click_MyOrder(object? sender, RoutedEventArgs e)
+    private void Button_Click_MyOrder(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         MainControl.Content = new OrderPage();
     }
 
-    private void Button_Click_AllOrder(object? sender, RoutedEventArgs e)
+    private void Button_Click_AllOrder(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         MainControl.Content = new AllOrderspage();
     }

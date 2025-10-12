@@ -13,56 +13,34 @@ public partial class CreateAndChangeUser : Window
     public CreateAndChangeUser()
     {
         InitializeComponent();
-        ComboRoleAll.ItemsSource = App.DbContext.Roles.ToList();
-
-        if (VariableData.selectedUser != null)
-        {
-            DataContext = VariableData.selectedUser;
-        }
-
-        else
+        if (VariableData.selectedUser == null)
         {
             DataContext = new User();
+            return;
         }
+
+        DataContext = VariableData.selectedUser;
     }
 
-    private async void Button_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void SaveButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        var selectedRole = ComboRoleAll.SelectedItem as Role;
-
-        if (string.IsNullOrEmpty(PasswordText.Text) &&
-            string.IsNullOrEmpty(PhoneNumberText.Text) &&
-            string.IsNullOrEmpty(LoginText.Text) &&
-            string.IsNullOrEmpty(FullNameText.Text) &&
-            ComboRoleAll.SelectedItem == null &&
-            string.IsNullOrEmpty(DescriptionText.Text))
+        if (string.IsNullOrWhiteSpace(NameLoginText.Text) || string.IsNullOrWhiteSpace(FullNameText.Text) || 
+            string.IsNullOrWhiteSpace(PasswordText.Text) || string.IsNullOrWhiteSpace(EmailText.Text) || string.IsNullOrWhiteSpace(AddressText.Text)
+            || string.IsNullOrWhiteSpace(PhoneNumText.Text))
         {
             return;
         }
 
-        var currentLogin = DataContext as User;
+        var thisUser = DataContext as User;
+        thisUser.IdRole = 3;
 
-        if (currentLogin == null) return;
-
-        if (VariableData.selectedUser != null)
+        if (VariableData.selectedUser == null)
         {
-            if (currentLogin != null)
-            {
-                currentLogin.IdRole = selectedRole.IdRole;
-            }
-
-            App.DbContext.Update(currentLogin);
+            App.DbContext.Users.Add(thisUser);
         }
         else
         {
-            if (currentLogin == null)
-            {
-                 currentLogin = new User();
-            }
-
-            currentLogin.IdRole = selectedRole.IdRole;
-
-            App.DbContext.Users.Add(currentLogin);
+            App.DbContext.Update(thisUser);
         }
 
         App.DbContext.SaveChanges();

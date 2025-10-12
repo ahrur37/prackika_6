@@ -1,6 +1,8 @@
-﻿using Avalonia;
+﻿using System.Linq;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using prackika_6.Models;
 
 namespace prackika_6.Views;
 
@@ -9,5 +11,30 @@ public partial class OrderDetail : Window
     public OrderDetail()
     {
         InitializeComponent();
+        if (VariableData.selectedOrder == null) return;
+
+    
+        var orderItems = App.DbContext.Baskets
+            .Where(b => b.IdOrder == VariableData.selectedOrder.IdOrder)
+            .Join(App.DbContext.Products,
+                b => b.IdProduct,
+                p => p.IdProduct,
+                (b, p) => new { Basket = b, Product = p })
+            .Join(App.DbContext.ProdCategories,
+                bp => bp.Product.IdCategory,
+                c => c.IdCategory,
+                (bp, c) => new
+                {
+                    bp.Product.NameProduct,
+                    bp.Product.Price,
+                    bp.Product.Description,
+                    NameCategory = c.NameCategory,
+                    bp.Basket.ProdCount,
+                    bp.Basket.ResultPrice,
+                    Total = bp.Basket.ResultPrice * bp.Basket.ProdCount
+                })
+            .ToList();
+
+        DataGridItems.ItemsSource = orderItems;
     }
 }

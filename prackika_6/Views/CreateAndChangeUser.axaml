@@ -6,32 +6,41 @@
         Width="650" Height="250"
         x:Class="prackika_6.Views.CreateAndChangeUser"
         Title="CreateAndChangeUser">
-    <Grid RowDefinitions="*,Auto">
-        
-        <StackPanel Orientation="Horizontal" Margin="10" Grid.Row="0">
-            <StackPanel Orientation="Vertical" Width="300">
-                <TextBlock Text="ФИО:"/>
-                <TextBox Grid.Row="1" Name="FullNameText" Margin="0 0 0 10" Text="{Binding User.FullName}"/>
-                <TextBlock Text="Номер телефона:"/>
-                <TextBox Grid.Row="4" Name="PhoneNumberText" Margin="0 0 0 10" Text="{Binding User.PhoneNumber}"/>
-                <TextBlock Text="Описание:"/>
-                <TextBox Grid.Row="6" Name="DescriptionText" Height="60" Text="{Binding User.Description}"/>
+    <Grid RowDefinitions="Auto, Auto,Auto,Auto,Auto,Auto,Auto">
+                <TextBlock HorizontalAlignment="Center" FontSize="35"
+                           FontWeight="Bold">Добавление/редактирование пользователя</TextBlock>
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <StackPanel>
+                <StackPanel Grid.Row="1" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">Логин: </TextBlock>
+                    <TextBox Width="250" Name="NameLoginText" Text="{Binding Login}" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">ФИО: </TextBlock>
+                    <TextBox Width="250" Name="FullNameText" Text="{Binding FullName}" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">Пароль: </TextBlock>
+                    <TextBox Width="222" Name="PasswordText" Text="{Binding Password}"/>
+                </StackPanel>
+                
+                <Button Content="Сохранить" FontSize="20" Margin="10" Click="SaveButton"/>
+
             </StackPanel>
-            <StackPanel Orientation="Vertical" Margin="30 0 0 0" Width="150">
-                <TextBlock Text="Логин:"/>
-                <TextBox Grid.Row="1" Name="LoginText" Margin="0 0 0 10" Width="300" HorizontalAlignment="Left" Text="{Binding Login1}"/>
-                <TextBlock Text="Пароль:"/>
-                <TextBox Grid.Row="4" Name="PasswordText" Margin="0 0 0 10" Width="300" HorizontalAlignment="Left" Text="{Binding Password}"/>
-                <TextBlock Text="Роль:"/>
-                <ComboBox Width="300" HorizontalAlignment="Left" Grid.Row="8" Name="ComboRoleAll" SelectedItem="{Binding User.Role}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding RoleName}" FontWeight="Bold"/>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+            <StackPanel>
+                <StackPanel Grid.Row="2" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">Почта: </TextBlock>
+                    <TextBox Width="300" Name="EmailText"  Text="{Binding Email}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">Адрес: </TextBlock>
+                    <TextBox Width="300" Name="AddressText" Text="{Binding Address}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="3" Margin="10" Orientation="Horizontal">
+                    <TextBlock FontSize="20">Номер телефона: </TextBlock>
+                    <TextBox Width="195" Name="PhoneNumText" Text="{Binding PhoneNum}"/>
+                </StackPanel>
             </StackPanel>
         </StackPanel>
-        <Button Name="SaveUserButton" Content="Save" Margin="10" Grid.Row="1" Click="Button_OnClick"/>
-    </Grid>
+        </Grid>
 </Window>

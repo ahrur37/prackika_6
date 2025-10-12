@@ -5,7 +5,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="prackika_6.Control.BasketPage">
     <Grid Grid.Column="1" RowDefinitions="*, Auto">
-        <DataGrid  DoubleTapped="DataGrid_DoubleTapped" IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
+        <DataGrid IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Название товара" Binding="{Binding IdProductNavigation.NameProduct}"/>
                 <DataGridTextColumn Header="Цена" Binding="{Binding IdProductNavigation.Price}"/>
