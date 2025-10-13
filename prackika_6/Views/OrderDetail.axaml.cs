@@ -11,7 +11,7 @@ public partial class OrderDetail : Window
     public OrderDetail()
     {
         InitializeComponent();
-        if (VariableData.selectedOrder == null) return;
+        /*if (VariableData.selectedOrder == null) return;
 
     
         var orderItems = App.DbContext.Baskets
@@ -35,6 +35,6 @@ public partial class OrderDetail : Window
                 })
             .ToList();
 
-        DataGridItems.ItemsSource = orderItems;
+        DataGridItems.ItemsSource = orderItems;*/
     }
 }

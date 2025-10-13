@@ -14,14 +14,14 @@ public partial class AllOrderspage : UserControl
     public AllOrderspage()
     {
         InitializeComponent();
-        DataGridItems.ItemsSource = App.DbContext.Orders.ToList();
+       DataGridItems.ItemsSource = App.DbContext.Orders.ToList();
     }
 
     private async void DataGrid_DoubleTapped(object? sender, TappedEventArgs e)
     {
         var selectedOrder = DataGridItems.SelectedItem as Order;
         if (selectedOrder == null) return;
-    
+        
         VariableData.selectedOrder = selectedOrder;
         
         var parent = this.VisualRoot as Window;

@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
-using prackika_6.Data;
+//using prackika_6.Data;
 using prackika_6.Models;
 
 namespace prackika_6.Views;
@@ -14,7 +14,7 @@ public partial class CreateAndChangeProduct : Window
     public CreateAndChangeProduct()
     {
         InitializeComponent();
-        DataContext = VariableData.selectedItem;
+        /*DataContext = VariableData.selectedItem;
         
         ComboCategory.ItemsSource = App.DbContext.ProdCategories.ToList();
 
@@ -30,14 +30,14 @@ public partial class CreateAndChangeProduct : Window
             ComboCategory.SelectedItem = VariableData.selectedItem.IdCategoryNavigation;
             return;
         }
-        DataContext = VariableData.selectedItem;
+        DataContext = VariableData.selectedItem;*/
         
         UpdateImg();
     }
 
     private void UpdateImg()
     {
-        if (ComboCategory.SelectedItem is ProdCategory category)
+        /*if (ComboCategory.SelectedItem is ProdCategory category)
         {
             var imagePath = category.NameCategory switch
             {
@@ -51,7 +51,7 @@ public partial class CreateAndChangeProduct : Window
             };
             
             ProductImage.Source = new Bitmap(imagePath) ;
-        }
+        }*/
     }
 
     private void ComboCategory_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -61,7 +61,7 @@ public partial class CreateAndChangeProduct : Window
 
     private void SaveButton(object? sender, RoutedEventArgs e)
     {
-        var selectedCategory = ComboCategory.SelectedItem as ProdCategory;
+        /*var selectedCategory = ComboCategory.SelectedItem as ProdCategory;
         
         if(string.IsNullOrEmpty(NameProdText.Text) || string.IsNullOrEmpty(PriceText.Text) || ComboCategory.SelectedItem == null) return;
         
@@ -80,6 +80,6 @@ public partial class CreateAndChangeProduct : Window
         
         App.DbContext.SaveChanges();
         UpdateImg();
-        this.Close();
+        this.Close();*/
     }
 }

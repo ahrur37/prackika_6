@@ -12,6 +12,54 @@
     <Compile Remove="Views\Новая папка\**" />
     <EmbeddedResource Remove="Views\Новая папка\**" />
     <None Remove="Views\Новая папка\**" />
+    <Compile Update="Views\OrderDetail.axaml.cs">
+      <DependentUpon>OrderDetail.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\RegistrationWindow.axaml.cs">
+      <DependentUpon>RegistrationWindow.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="App.axaml.cs">
+      <DependentUpon>App.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CreateAndChangeUser.axaml.cs">
+      <DependentUpon>CreateAndChangeUser.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CreateAndChangeProduct.axaml.cs">
+      <DependentUpon>CreateAndChangeProduct.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CreateAndChangeManager.axaml.cs">
+      <DependentUpon>CreateAndChangeManager.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\CheckProdInformation.axaml.cs">
+      <DependentUpon>CheckProdInformation.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\UserList.axaml.cs">
+      <DependentUpon>UserList.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\ProductList.axaml.cs">
+      <DependentUpon>ProductList.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\OrderPage.axaml.cs">
+      <DependentUpon>OrderPage.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\MyProfile.axaml.cs">
+      <DependentUpon>MyProfile.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\ManagerList.axaml.cs">
+      <DependentUpon>ManagerList.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\MainControls.axaml.cs">
+      <DependentUpon>MainControls.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\BasketPage.axaml.cs">
+      <DependentUpon>BasketPage.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\AuthorizationControl.axaml.cs">
+      <DependentUpon>AuthorizationControl.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Control\AllOrderspage.axaml.cs">
+      <DependentUpon>AllOrderspage.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>

@@ -2,7 +2,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using prackika_6.Data;
+//using prackika_6.Data;
 using prackika_6.Models;
 using prackika_6.Control;
 
@@ -13,18 +13,18 @@ public partial class CreateAndChangeUser : Window
     public CreateAndChangeUser()
     {
         InitializeComponent();
-        if (VariableData.selectedUser == null)
-        {
-            DataContext = new User();
-            return;
-        }
-
-        DataContext = VariableData.selectedUser;
+        // if (VariableData.selectedUser == null)
+        // {
+        //     DataContext = new User();
+        //     return;
+        // }
+        //
+        // DataContext = VariableData.selectedUser;
     }
 
     private async void SaveButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(NameLoginText.Text) || string.IsNullOrWhiteSpace(FullNameText.Text) || 
+        /*if (string.IsNullOrWhiteSpace(NameLoginText.Text) || string.IsNullOrWhiteSpace(FullNameText.Text) || 
             string.IsNullOrWhiteSpace(PasswordText.Text) || string.IsNullOrWhiteSpace(EmailText.Text) || string.IsNullOrWhiteSpace(AddressText.Text)
             || string.IsNullOrWhiteSpace(PhoneNumText.Text))
         {
@@ -44,6 +44,6 @@ public partial class CreateAndChangeUser : Window
         }
 
         App.DbContext.SaveChanges();
-        this.Close();
+        this.Close();*/
     }
 }

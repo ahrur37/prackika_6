@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
-using prackika_6.Data;
+//using prackika_6.Data;
 using prackika_6.Models;
 
 namespace prackika_6.Views;
@@ -13,7 +13,7 @@ public partial class CheckProdInformation : Window
     public CheckProdInformation()
     {
         InitializeComponent();
-        DataContext = VariableData.selectedItem;
+        /*DataContext = VariableData.selectedItem;
         
         ComboCategory.ItemsSource = App.DbContext.ProdCategories.ToList();
         
@@ -27,13 +27,14 @@ public partial class CheckProdInformation : Window
             ComboCategory.SelectedItem = VariableData.selectedItem.IdCategoryNavigation;
         }
         DataContext = VariableData.selectedItem;
+        */
         
         UpdateImg();
     }
 
     private void UpdateImg()
     {
-        if (ComboCategory.SelectedItem is ProdCategory category)
+        /*if (ComboCategory.SelectedItem is ProdCategory category)
         {
             var imagePath = category.NameCategory switch
             {
@@ -47,6 +48,6 @@ public partial class CheckProdInformation : Window
             };
             
             ProductImage.Source = new Bitmap(imagePath) ;
-        }
+        }*/
     }
 }

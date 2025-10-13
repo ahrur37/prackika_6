@@ -2,6 +2,8 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Microsoft.EntityFrameworkCore;
+
 using prackika_6.Data;
 
 namespace prackika_6
@@ -12,12 +14,12 @@ namespace prackika_6
 
         public override void Initialize()
         {
-            DbContext.Roles.ToList();
-            DbContext.Users.ToList();
+             DbContext.Roles.ToList();
+             DbContext.Users.ToList();
             DbContext.Products.ToList();
-            DbContext.Baskets.ToList();
+             DbContext.Baskets.ToList();
             DbContext.ProdCategories.ToList();
-        }
+         }
 
         public override void OnFrameworkInitializationCompleted()
         {
