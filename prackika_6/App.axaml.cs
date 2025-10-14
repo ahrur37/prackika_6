@@ -19,6 +19,7 @@ namespace prackika_6
             DbContext.Products.ToList();
              DbContext.Baskets.ToList();
             DbContext.ProdCategories.ToList();
+            DbContext.Statuses.ToList();
          }
 
         public override void OnFrameworkInitializationCompleted()

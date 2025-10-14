@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
-//using prackika_6.Data;
+using prackika_6.Data;
 using prackika_6.Models;
 
 namespace prackika_6.Views;
@@ -14,7 +14,7 @@ public partial class CreateAndChangeProduct : Window
     public CreateAndChangeProduct()
     {
         InitializeComponent();
-        /*DataContext = VariableData.selectedItem;
+        DataContext = VariableData.selectedItem;
         
         ComboCategory.ItemsSource = App.DbContext.ProdCategories.ToList();
 
@@ -30,28 +30,26 @@ public partial class CreateAndChangeProduct : Window
             ComboCategory.SelectedItem = VariableData.selectedItem.IdCategoryNavigation;
             return;
         }
-        DataContext = VariableData.selectedItem;*/
+        DataContext = VariableData.selectedItem;
         
         UpdateImg();
     }
 
     private void UpdateImg()
     {
-        /*if (ComboCategory.SelectedItem is ProdCategory category)
+        if (ComboCategory.SelectedItem is ProdCategory category)
         {
             var imagePath = category.NameCategory switch
             {
-                "Хлебобулочные изделия" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\BreadProd.png",
-                "Молочная продукция" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\MilkProd.png",
-                "Закуски" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\SnackProd.png",
-                "Энергетики" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\EnergyDrinkProd.png",
-                "Мясное" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\MeatProd.png",
-                "Табачная продукция" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\TabaccoProd.png",
-                "Алкогольная продукция" => "C:\\Users\\bulat\\source\\repos\\Shop\\Shop\\images\\AlcoholProd.png"
+                "Хлебобулочные изделия" => "C:\\Users\\ahrur\\RiderProjects\\prackika_6\\prackika_6\\image\\ipi.jpg",
+                "Молочная продукция" => "C:\\Users\\ahrur\\RiderProjects\\prackika_6\\prackika_6\\image\\milk.png",
+                "Закуски" => "C:\\Users\\ahrur\\RiderProjects\\prackika_6\\prackika_6\\image\\snacks.jpg",
+                "Мясное" => "C:\\Users\\ahrur\\RiderProjects\\prackika_6\\prackika_6\\image\\meat.png",
+                "Газировки" => "C:\\Users\\ahrur\\RiderProjects\\prackika_6\\prackika_6\\image\\Soda.png"
             };
             
             ProductImage.Source = new Bitmap(imagePath) ;
-        }*/
+        }
     }
 
     private void ComboCategory_OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -61,7 +59,7 @@ public partial class CreateAndChangeProduct : Window
 
     private void SaveButton(object? sender, RoutedEventArgs e)
     {
-        /*var selectedCategory = ComboCategory.SelectedItem as ProdCategory;
+        var selectedCategory = ComboCategory.SelectedItem as ProdCategory;
         
         if(string.IsNullOrEmpty(NameProdText.Text) || string.IsNullOrEmpty(PriceText.Text) || ComboCategory.SelectedItem == null) return;
         
@@ -80,6 +78,6 @@ public partial class CreateAndChangeProduct : Window
         
         App.DbContext.SaveChanges();
         UpdateImg();
-        this.Close();*/
+        this.Close();
     }
 }

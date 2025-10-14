@@ -13,9 +13,11 @@ public partial class Order
 
     public decimal? TotalAmount { get; set; }
 
-    public string? Status { get; set; }
+    public int? IdStatus { get; set; }
 
     public virtual ICollection<Basket> Baskets { get; set; } = new List<Basket>();
+
+    public virtual Status? IdStatusNavigation { get; set; }
 
     public virtual User? IdUserNavigation { get; set; }
 }

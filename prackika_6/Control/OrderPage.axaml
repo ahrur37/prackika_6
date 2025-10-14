@@ -2,14 +2,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450" 
              x:Class="prackika_6.Control.OrderPage">
     <Grid Grid.Column="1" RowDefinitions="*, Auto">
+        <StackPanel Orientation="Horizontal" Spacing="5">
+            <TextBlock Text="Номер заказа:" FontWeight="Bold"/>
+            <TextBlock Text="{Binding IdOrder}"/>
+    
+            <TextBlock Text="Статус:" FontWeight="Bold"/>
+            <TextBlock Text="{Binding IdStatusNavigation.NameStatus}"/>
+    
+            <TextBlock Text="Дата заказа:" FontWeight="Bold"/>
+            <TextBlock Text="{Binding OrderDate}"/>
+    
+            <TextBlock Text="Фамилия заказчика:" FontWeight="Bold"/>
+            <TextBlock Text="{Binding IdUserNavigation.FullName}"/>
+        </StackPanel>
         <DataGrid  DoubleTapped="DataGrid_DoubleTapped" IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Номер заказа" Binding="{Binding IdOrder}"/>
-                <DataGridTextColumn Header="Статус заказа" Binding="{Binding Status}"/>
-                <DataGridTextColumn Header="Дата и время заказа" Binding="{Binding IdOrder}"/>
+                <DataGridTextColumn Header="Статус заказа" Binding="{Binding IdStatusNavigation.NameStatus}"/>
+                <DataGridTextColumn Header="Дата и время заказа" Binding="{Binding OrderDate}"/>
                 <DataGridTextColumn Header="Итоговая цена" Binding="{Binding TotalAmount}"/>
             </DataGrid.Columns>
         </DataGrid>

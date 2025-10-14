@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-//using prackika_6.Data;
+using prackika_6.Data;
 using prackika_6.Models;
 using System.Linq;
 
@@ -13,19 +13,19 @@ public partial class MyProfile : UserControl
     {
         InitializeComponent();
 
-        // if (VariableData.authUser != null)
-        // {
-        //     DataContext = VariableData.authUser;
-        // }
-        // else
-        // {
-        //     DataContext = new User();
-        // }
+         if (VariableData.authUser != null)
+         {
+             DataContext = VariableData.authUser;
+         }
+         else
+         {
+             DataContext = new User();
+         }
     }
 
     private async void Button_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        /*if (string.IsNullOrEmpty(PasswordText.Text) &&
+        if (string.IsNullOrEmpty(PasswordText.Text) &&
             string.IsNullOrEmpty(PhoneNumberText.Text) &&
             string.IsNullOrEmpty(LoginText.Text) &&
             string.IsNullOrEmpty(FullNameText.Text))
@@ -42,6 +42,6 @@ public partial class MyProfile : UserControl
             App.DbContext.Update(currentLogin);
         }
 
-        App.DbContext.SaveChanges();*/
+        App.DbContext.SaveChanges();
     }
 }

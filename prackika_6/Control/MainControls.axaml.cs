@@ -13,17 +13,17 @@ public partial class MainControls : UserControl
         InitializeComponent();
         MainControl.Content = new MyProfile();
 
-        // if (VariableData.authUser.IdRole == 2)
-        // {
-        //     ManagerBtn.IsVisible = false;
-        // }
-        //
-        // if (VariableData.authUser.IdRole == 3)
-        // {
-        //     ManagerBtn.IsVisible = false;
-        //     UsersBtn.IsVisible = false;
-        //     AllOrderBtn.IsVisible = false;
-        // }
+        if (VariableData.authUser.IdRole == 2)
+        {
+            ManagerBtn.IsVisible = false;
+        }
+        
+        if (VariableData.authUser.IdRole == 3)
+        {
+            ManagerBtn.IsVisible = false;
+            UsersBtn.IsVisible = false;
+            AllOrderBtn.IsVisible = false;
+        }
     }
 
     private async void Button_Click_Manager(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

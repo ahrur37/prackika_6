@@ -8,8 +8,8 @@
         <DataGrid  DoubleTapped="DataGrid_DoubleTapped" IsReadOnly="True" Name="DataGridItems" Grid.Row="0">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Номер заказа" Binding="{Binding IdOrder}"/>
-                <DataGridTextColumn Header="Статус заказа" Binding="{Binding Status}"/>
-                <DataGridTextColumn Header="Дата и время заказа" Binding="{Binding IdOrder}"/>
+                <DataGridTextColumn Header="Статус заказа" Binding="{Binding IdStatusNavigation.NameStatus}"/>
+                <DataGridTextColumn Header="Дата и время заказа" Binding="{Binding OrderDate}"/>
                 <DataGridTextColumn Header="Итоговая цена" Binding="{Binding TotalAmount}"/>
                 <DataGridTextColumn Header="ФИО заказчика" Binding="{Binding IdUserNavigation.FullName}"/>
             </DataGrid.Columns>

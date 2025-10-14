@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using MsBox.Avalonia;
-//using prackika_6.Data;
+using prackika_6.Data;
 using prackika_6.Models;
 using prackika_6.Views;
 
@@ -21,14 +21,14 @@ public partial class AuthorizationControl : UserControl
 
     private void Button_Registration(object? sender, RoutedEventArgs e)
     {
-        // var parent = this.VisualRoot as Window;
-        // var registration = new CreateAndChangeUser();
-        // registration.ShowDialog(parent);
+         var parent = this.VisualRoot as Window;
+         var registration = new CreateAndChangeUser();
+         registration.ShowDialog(parent);
     }
 
     private async void Button_Entrance(object? sender, RoutedEventArgs e)
     {
-        /*string login = loginText.Text;
+        string login = loginText.Text;
         string password = passwordText.Text;
         var logPass = App.DbContext.Users.FirstOrDefault(log  => log.Login == login 
                                                                   && log.Password == password);
@@ -42,6 +42,6 @@ public partial class AuthorizationControl : UserControl
         else
         {
             await MessageBoxManager.GetMessageBoxStandard("ЭХ", "Неправильно введен логин или пароль").ShowAsync();
-        }*/
+        }
     }
 }

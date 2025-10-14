@@ -5,7 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
-//using prackika_6.Data;
+using prackika_6.Data;
 using prackika_6.Models;
 
 namespace prackika_6.Control;
@@ -14,15 +14,12 @@ public partial class BasketPage : UserControl
 {
     public BasketPage()
     {
-        InitializeComponent();
-        //DataGridItems.ItemsSource = App.DbContext.Baskets.Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false).ToList();
+        InitializeComponent(); 
+        DataGridItems.ItemsSource = App.DbContext.Baskets.Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false).ToList();
     }
-
-    
-
     private void DeleteButton_Click(object? sender, RoutedEventArgs e)
-    {
-        /*var button = sender as Button;
+    { 
+        var button = sender as Button;
         var selectedBasket= button?.DataContext as Basket;
 
         if (selectedBasket != null)
@@ -39,12 +36,11 @@ public partial class BasketPage : UserControl
         }
         
         App.DbContext.SaveChanges();
-
-        DataGridItems.ItemsSource = App.DbContext.Baskets.Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false).ToList();*/
+        DataGridItems.ItemsSource = App.DbContext.Baskets.Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false).ToList();
     }
 
     private void Order_Click(object? sender, RoutedEventArgs e)
-    {/*
+    {
         var userBaskets = App.DbContext.Baskets
             .Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false)
             .ToList();
@@ -58,7 +54,7 @@ public partial class BasketPage : UserControl
                 IdUser = VariableData.authUser.IdUser,
                 OrderDate = orderDate,
                 TotalAmount = userBaskets.Sum(x => x.ResultPrice * x.ProdCount),
-                Status = "Оформлен"
+                IdStatus = 1
             };
         
             App.DbContext.Orders.Add(newOrder);
@@ -72,12 +68,10 @@ public partial class BasketPage : UserControl
             }
         
             App.DbContext.SaveChanges();
-            
         }
-       
-
+        
         DataGridItems.ItemsSource = App.DbContext.Baskets
             .Where(x => x.IdUser == VariableData.authUser.IdUser && x.IsOrder == false)
-            .ToList();*/
+            .ToList();
     }
 }

@@ -25,6 +25,8 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<Role> Roles { get; set; }
 
+    public virtual DbSet<Status> Statuses { get; set; }
+
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -73,12 +75,16 @@ public partial class AppDbContext : DbContext
             entity.ToTable("Order");
 
             entity.Property(e => e.IdOrder).HasColumnName("id_order");
+            entity.Property(e => e.IdStatus).HasColumnName("id_status");
             entity.Property(e => e.IdUser).HasColumnName("id_user");
             entity.Property(e => e.OrderDate).HasColumnName("order_date");
-            entity.Property(e => e.Status).HasColumnName("status");
             entity.Property(e => e.TotalAmount)
                 .HasPrecision(10, 2)
                 .HasColumnName("total_amount");
+
+            entity.HasOne(d => d.IdStatusNavigation).WithMany(p => p.Orders)
+                .HasForeignKey(d => d.IdStatus)
+                .HasConstraintName("fk_status");
 
             entity.HasOne(d => d.IdUserNavigation).WithMany(p => p.Orders)
                 .HasForeignKey(d => d.IdUser)
@@ -119,6 +125,16 @@ public partial class AppDbContext : DbContext
 
             entity.Property(e => e.IdRole).HasColumnName("id_role");
             entity.Property(e => e.NameRole).HasColumnName("name_role");
+        });
+
+        modelBuilder.Entity<Status>(entity =>
+        {
+            entity.HasKey(e => e.IdStatus).HasName("Status_pkey");
+
+            entity.ToTable("Status");
+
+            entity.Property(e => e.IdStatus).HasColumnName("id_status");
+            entity.Property(e => e.NameStatus).HasColumnName("name_status");
         });
 
         modelBuilder.Entity<User>(entity =>
